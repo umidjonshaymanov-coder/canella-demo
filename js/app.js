@@ -574,6 +574,14 @@
   /* ---------- boot ---------- */
   document.documentElement.classList.remove("no-js");
   if (ITEMS.length !== 111 || CATS.length !== 13) console.warn("Canella menu: expected 111 items / 13 categories, got", ITEMS.length, CATS.length);
+  // logo entrance: plays once per browser session, after the logo image is ready (never blocks the page)
+  (() => {
+    const root = document.documentElement; if (!root.classList.contains("lg-wait")) return;
+    const im = new Image(); im.src = "img/logo-canella-gold-wide.png";
+    let done = false; const go = ok => { if (done) return; done = true; if (ok) { root.classList.add("lg-play"); try { sessionStorage.setItem("canella.lgPlayed", "1"); } catch { /* ignore */ } } root.classList.remove("lg-wait"); };
+    (im.decode ? im.decode() : Promise.resolve()).then(() => go(true), () => go(false));
+    setTimeout(() => go(false), 1200);
+  })();
   heroInit(); bind(); initChrome(); initReservation(); initServices(); applyI18n();
   if (tableFromLink) setTimeout(() => openTable(), 350);
   document.fonts?.ready.then(() => { const b = $(`.lang button[aria-pressed="true"]`); if (b) $(".lang__pill").style.transform = `translateX(${b.offsetLeft - 4}px)`; });

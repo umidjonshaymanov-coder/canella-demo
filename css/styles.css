@@ -669,3 +669,30 @@ button{cursor:pointer}
   .nav a::before,.chip::before,.svcard::before{animation:none;--ring-a:30deg}
   .nav a,.chip,.svcard{animation:none}
 }
+
+/* ===== Logo: wider letter spacing (original glyphs, re-spaced ~0.16em) + first-visit entrance animation ===== */
+.lg{position:relative;display:block;height:38px;aspect-ratio:1122/254;--sprite:url(../img/logo-canella-gold-wide.png)}
+.logo[data-on=light] .lg{--sprite:url(../img/logo-canella-red-wide.png)}
+.logo--foot .lg{height:58px}
+.lg__p{position:absolute;inset:0;background:var(--sprite) 0 0/100% 100% no-repeat;will-change:opacity,transform}
+.lg__steam{clip-path:inset(0 88.681% 74.409% 5.169%);transform-origin:8.24% 26%}
+.lg__cup{clip-path:inset(24.803% 82.175% 0 0);transform-origin:8.91% 62.4%}
+.lg__l1{clip-path:inset(33.858% 68.004% 9.449% 19.519%)}
+.lg__l2{clip-path:inset(33.858% 53.654% 9.449% 35.294%)}
+.lg__l3{clip-path:inset(33.858% 40.107% 9.449% 49.733%)}
+.lg__l4{clip-path:inset(33.858% 27.807% 9.449% 63.191%)}
+.lg__l5{clip-path:inset(33.858% 15.597% 9.449% 75.490%)}
+.lg__l6{clip-path:inset(33.858% 0 9.449% 87.701%)}
+.lg__sweep{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgba(255,246,222,.95) 50%,transparent 62%) 130% 0/260% 100% no-repeat;
+  -webkit-mask:var(--sprite) 0 0/100% 100% no-repeat;mask:var(--sprite) 0 0/100% 100% no-repeat}
+html.lg-wait .hdr .lg__p{opacity:0}
+html.lg-play .hdr .lg__cup{animation:lg-cup .7s cubic-bezier(.2,.7,.2,1) both}
+html.lg-play .hdr .lg__steam{animation:lg-steam .9s cubic-bezier(.25,.6,.3,1) .35s both}
+html.lg-play .hdr .lg__l{animation:lg-letter .5s cubic-bezier(.2,.7,.2,1) calc(.55s + var(--i) * 90ms) both}
+html.lg-play .hdr .lg__sweep{animation:lg-sweep .75s ease-in-out 1.2s both}
+@keyframes lg-cup{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes lg-steam{from{opacity:0;transform:translateY(9%)}55%{opacity:.9}to{opacity:1;transform:none}}
+@keyframes lg-letter{from{opacity:0;transform:translateY(7%)}to{opacity:1;transform:none}}
+@keyframes lg-sweep{0%{opacity:0;background-position:130% 0}18%,80%{opacity:1}100%{opacity:0;background-position:-30% 0}}
+@media (max-width:640px){.lg{height:28px}}
+@media (prefers-reduced-motion:reduce){html.lg-play .hdr .lg__p,html.lg-play .hdr .lg__sweep{animation:none}}
